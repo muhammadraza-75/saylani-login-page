@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saylani Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+    .container {
+      display: flex;
+      width: 100%;
+    }
+    .left {
+      flex: 1;
+      background-color: #002147;
+      color: white;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .left img {
+      max-width: 200px;
+      margin-bottom: 30px;
+    }
+    .left h2 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      text-align: center;
+    }
+    form {
+      width: 100%;
+      max-width: 320px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      position: relative;
+    }
+    .form-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #888;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px 12px 40px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #0e2f5a;
+      color: white;
+    }
+    .form-group input::placeholder {
+      color: #bbb;
+    }
+    .forgot {
+      text-align: right;
+      display: block;
+      margin: 5px 0 15px;
+      color: #ccc;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .signin-btn {
+      background-color: #1A4FBA;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .or-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+      color: #ccc;
+      font-size: 14px;
+    }
+    .or-divider::before, .or-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ccc;
+    }
+    .or-divider:not(:empty)::before {
+      margin-right: 0.75em;
+    }
+    .or-divider:not(:empty)::after {
+      margin-left: 0.75em;
+    }
+    /* White-style social buttons */
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      color: #000;
+      /* padding: 12px 15px 12px 40px; */
+      height: 50px;
+      width: 40%;
+      padding: 5px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #0e2f5a;
+      color: white;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .social-btn i {
+      font-size: 18px;
+      margin-right: 12px;
+      width: 20px;
+      text-align: center;
+    }
+    .social-btn.google i { color: #db4437; }
+    .social-btn.facebook i { color: #1877f2; }
+    .social-btn.apple i { color: #000; }
+    
+    .create {
+      margin-top: 15px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .create a {
+      color: #1f6feb;
+      text-decoration: none;
+    }
+    .right {
+      flex: 1;
+      background: url('images/shutterstock_2199674497@3x\ 1.png') no-repeat center center/cover;
+    }
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .right {
+        height: 250px;
+      }
+    }
+    @media (max-width: 480px) {
+      .social-btn {
+        font-size: 14px;
+        padding: 10px 12px;
+      }
+      .social-btn i {
+        font-size: 16px;
+        margin-right: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="left">
+      <img src="images/llogo 1.png" alt="Saylani Logo" />
+      <h2>Log into your Account</h2>
+      <form action="login.php" method="post">
+        <div class="form-group">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required />
+        </div>
+        <div class="form-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+        <a href="#" class="forgot">Forgot Password?</a>
+        <button type="submit" class="signin-btn">Sign in</button>
+      </form>
+
+      <div class="or-divider">or</div>
+
+      <a href="#" class="social-btn google">
+        <i class="fa-brands fa-google"></i> Sign in with Google
+      </a>
+      <a href="#" class="social-btn facebook">
+        <i class="fa-brands fa-facebook-f"></i> Sign in with Facebook
+      </a>
+      <a href="#" class="social-btn apple">
+        <i class="fa-brands fa-apple"></i> Sign in with Apple
+      </a>
+
+      <div class="create">
+        Don’t have an account? <a href="#">Create Account</a>
+      </div>
+    </div>
+    <div class="right"></div>
+  </div>
+</body>
+</html>
